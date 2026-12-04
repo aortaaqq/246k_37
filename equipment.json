@@ -1,0 +1,32 @@
+[
+  {
+    "Id": 1,
+    "Title": "Meta Quest 3",
+    "Category": "VR",
+    "SerialNumber": "VR-001",
+    "PricePerDay": 1200,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
+  },
+  {
+    "Id": 2,
+    "Title": "buiosdniosdbiulsdfjiopsv",
+    "Category": "PC",
+    "SerialNumber": "husdfuios-005",
+    "PricePerDay": 8234300,
+    "IsRented": true,
+    "Renter": "dfoosdjipsvpoopsk'",
+    "RentalDays": 7
+  },
+  {
+    "Id": 3,
+    "Title": "uiosrjipsdfjpfioposf",
+    "Category": "Phone",
+    "SerialNumber": "fdgdgsdasf-671",
+    "PricePerDay": 125,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
+  }
+]
