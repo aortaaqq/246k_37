@@ -13,7 +13,7 @@ namespace _246k_37.Controllers
         public IActionResult GetAll()
         {
             var eq = EquipmentStorage.Load();
-            return Ok(eq);
+            return Ok(ApiResponse<List<Equipment>>.Ok(eq, "Список оборудования получен"));
         }
 
         [HttpGet("{id:int}")]
@@ -23,9 +23,9 @@ namespace _246k_37.Controllers
             var e = eq.FirstOrDefault(x => x.Id == id);
             if (e == null)
             {
-                return NotFound("Оборудование не найдено");
+                return NotFound(ApiResponse<Equipment>.Fail("Оборудование не найдено"));
             }
-            return Ok(e);
+            return Ok(ApiResponse<Equipment>.Ok(e, "Оборудование получено"));
         }
 
         [HttpGet("available")]
