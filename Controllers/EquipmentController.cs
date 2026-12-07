@@ -79,7 +79,7 @@ namespace _246k_37.Controllers
             return Ok(e);
         }
 
-        [HttpDelete("{id:int")]
+        [HttpDelete("{id:int}")]
         public IActionResult DelEquipment(int id)
         {
             var eq = EquipmentStorage.Load();
@@ -90,6 +90,30 @@ namespace _246k_37.Controllers
             eq.Remove(e);
             EquipmentStorage.Save(eq);
             return NoContent();
+        }
+
+        [HttpPut("{id:int}")]
+        public IActionResult PutEquipment(int id, [FromBody] Equipment newE)
+        {
+            var eq_list = EquipmentStorage.Load();
+            var e = eq_list.FirstOrDefault(x => x.Id == id);
+            if (e == null)
+                return NotFound("Оборудование не найдено");
+
+            if (string.IsNullOrWhiteSpace(newE.Title) ||
+                string.IsNullOrWhiteSpace(newE.SerialNumber) ||
+                newE.PricePerDay < 0)
+                return BadRequest("Кривые параметры");
+
+            e.Title = newE.Title;
+            e.SerialNumber = newE.SerialNumber;
+            e.PricePerDay = newE.PricePerDay;
+            e.RentalDays = newE.RentalDays;
+            e.IsRented = newE.IsRented;
+            e.Renter = newE.Renter;
+
+            EquipmentStorage.Save(eq_list);
+            return Ok(e);
         }
     }
 }
