@@ -31,16 +31,16 @@ namespace _246k_37.Controllers
         [HttpGet("available")]
         public IActionResult GetAvailable()
         {
-            var eq = EquipmentStorage.Load().Where(x => x.IsRented == false);
-            return Ok(eq);
+            var eq = EquipmentStorage.Load().Where(x => x.IsRented == false).ToList();
+            return Ok(ApiResponse<List<Equipment>>.Ok(eq, "Получено свободное оборудование"));
 
         }
 
         [HttpGet("rented")]
         public IActionResult GetRented()
         {
-            var eq = EquipmentStorage.Load().Where(x => x.IsRented == true);
-            return Ok(eq);
+            var eq = EquipmentStorage.Load().Where(x => x.IsRented == true).ToList();
+            return Ok(ApiResponse<List<Equipment>>.Ok(eq, "Получено занятое оборудование"));
 
         }
 
@@ -50,8 +50,8 @@ namespace _246k_37.Controllers
             if (category == "")
                 return BadRequest("Пустые параметры запроса");
 
-            var eq = EquipmentStorage.Load().Where(x => x.Category == category);
-            return Ok(eq);
+            var eq = EquipmentStorage.Load().Where(x => x.Category == category).ToList();
+            return Ok(ApiResponse<List<Equipment>>.Ok(eq, "Получено искомое оборудование"));
         }
 
         [HttpGet("filter")]
@@ -60,8 +60,8 @@ namespace _246k_37.Controllers
             if (maxPrice <= 0)
                 return BadRequest("Некорректные параметры запроса");
 
-            var eq = EquipmentStorage.Load().Where(x => x.PricePerDay <= maxPrice);
-            return Ok(eq);
+            var eq = EquipmentStorage.Load().Where(x => x.PricePerDay <= maxPrice).ToList();
+            return Ok(ApiResponse<List<Equipment>>.Ok(eq, $"Оборудование дешевле {maxPrice}"));
         }
 
         [HttpPost]
@@ -70,13 +70,13 @@ namespace _246k_37.Controllers
             if (string.IsNullOrWhiteSpace(e.Title) ||
                 string.IsNullOrWhiteSpace(e.SerialNumber) ||
                 e.PricePerDay < 0)
-                return BadRequest("Кривые параметры");
+                return BadRequest(ApiResponse<object>.Fail("Кривые параметры"));
 
             var eq = EquipmentStorage.Load();
             e.Id = eq.Max(x => x.Id) + 1;
             eq.Add(e);
             EquipmentStorage.Save(eq);
-            return Ok(e);
+            return Ok(ApiResponse<Equipment>.Ok(e, $"Добавлен новый объект"));
         }
 
         [HttpDelete("{id:int}")]
@@ -85,11 +85,11 @@ namespace _246k_37.Controllers
             var eq = EquipmentStorage.Load();
             var e = eq.FirstOrDefault(x => x.Id == id);
             if (e == null)
-                return NotFound("Оборудование не найдено");
+                return NotFound(ApiResponse<object>.Fail("Оборудование не найдено"));
 
             eq.Remove(e);
             EquipmentStorage.Save(eq);
-            return NoContent();
+            return Ok(ApiResponse<object>.Ok(null, "Оборудование уделено"));
         }
 
         [HttpPut("{id:int}")]
